@@ -1,0 +1,110 @@
+`timescale 1ns/1ps
+
+module tb_half_wave_rectifier;
+
+    parameter WIDTH = 8;
+
+    reg signed [WIDTH-1:0] vin;
+    wire [WIDTH-1:0] vout;
+
+    // Instantiate Device Under Test
+    half_wave_rectifier #(
+        .WIDTH(WIDTH)
+    ) dut (
+        .vin(vin),
+        .vout(vout)
+    );
+
+    // Generate waveform file
+    initial begin
+        $dumpfile("half_wave_rectifier.vcd");
+        $dumpvars(0, tb_half_wave_rectifier);
+    end
+
+    // Test stimulus
+    initial begin
+
+        $display("==========================================");
+        $display("       HALF WAVE RECTIFIER TESTBENCH");
+        $display("==========================================");
+        $display("Time(ns)\tVin\tVout");
+        $display("------------------------------------------");
+
+        // Positive half-cycle
+        vin = 0;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 25;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 50;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 75;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 100;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 75;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 50;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 25;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        // Negative half-cycle
+        vin = 0;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -25;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -50;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -75;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -100;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -75;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -50;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = -25;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        vin = 0;
+        #10;
+        $display("%0t\t%d\t%d", $time, vin, vout);
+
+        $display("------------------------------------------");
+        $display("Simulation completed successfully.");
+        $display("==========================================");
+
+        $finish;
+    end
+
+endmodule

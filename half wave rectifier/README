@@ -1,0 +1,403 @@
+# Half Wave Rectifier Using Verilog HDL
+
+![Verilog](https://img.shields.io/badge/HDL-Verilog-blue)
+![Simulation](https://img.shields.io/badge/Simulation-Icarus%20Verilog-green)
+![Waveform](https://img.shields.io/badge/Waveform-GTKWave-orange)
+
+## 📌 Project Overview
+
+This project implements and simulates the behavior of a **Half Wave Rectifier using Verilog HDL**.
+
+A half-wave rectifier allows only one half-cycle of an AC input signal to appear at the output. The other half-cycle is blocked.
+
+In this digital Verilog model:
+
+```text
+Positive input → Output = Input
+Negative input → Output = 0
+```
+
+The project includes the Verilog design, testbench, simulation output, and VCD waveform generation.
+
+---
+
+## 🎯 Objectives
+
+The objectives of this project are:
+
+* To understand the working principle of a half-wave rectifier.
+* To implement half-wave rectifier behavior using Verilog HDL.
+* To create a Verilog testbench.
+* To verify positive and negative input conditions.
+* To generate a simulation waveform.
+* To observe the rectified output using GTKWave.
+
+---
+
+## ⚡ Working Principle
+
+A half-wave rectifier passes only one half of an AC waveform.
+
+The behavioral Verilog model follows:
+
+```text
+If Vin > 0:
+
+    Vout = Vin
+
+If Vin <= 0:
+
+    Vout = 0
+```
+
+Therefore, the positive half-cycle is passed through and the negative half-cycle is blocked.
+
+### Example
+
+| Input Vin | Output Vout |
+| --------: | ----------: |
+|      +100 |         100 |
+|       +75 |          75 |
+|       +50 |          50 |
+|       +25 |          25 |
+|         0 |           0 |
+|       -25 |           0 |
+|       -50 |           0 |
+|       -75 |           0 |
+|      -100 |           0 |
+
+---
+
+## 🧱 Block Diagram
+
+```text
+                  +----------------------+
+                  |                      |
+        Vin ----->|  HALF WAVE           |-----> Vout
+                  |  RECTIFIER            |
+                  |                      |
+                  +----------------------+
+```
+
+The input represents an AC waveform.
+
+The output contains only the positive half-cycles.
+
+---
+
+## 📁 Project Structure
+
+```text
+half-wave-rectifier-verilog/
+│
+├── rtl/
+│   └── half_wave_rectifier.v
+│
+├── tb/
+│   └── tb_half_wave_rectifier.v
+│
+├── simulation/
+│   └── output.txt
+│
+└── README.md
+```
+
+### File Description
+
+| File                          | Description           |
+| ----------------------------- | --------------------- |
+| `rtl/half_wave_rectifier.v`   | Main Verilog design   |
+| `tb/tb_half_wave_rectifier.v` | Testbench             |
+| `simulation/output.txt`       | Simulation output     |
+| `README.md`                   | Project documentation |
+
+---
+
+## 💻 Verilog Design
+
+```verilog
+`timescale 1ns/1ps
+
+module half_wave_rectifier #(
+    parameter WIDTH = 8
+)(
+    input signed [WIDTH-1:0] vin,
+    output reg [WIDTH-1:0] vout
+);
+
+    always @(*) begin
+        if (vin > 0)
+            vout = vin;
+        else
+            vout = 0;
+    end
+
+endmodule
+```
+
+### Module Ports
+
+| Port    | Direction | Description         |
+| ------- | --------- | ------------------- |
+| `vin`   | Input     | Signed input signal |
+| `vout`  | Output    | Rectified output    |
+| `WIDTH` | Parameter | Signal width        |
+
+The default signal width is 8 bits.
+
+---
+
+## 🧪 Testbench
+
+The testbench applies positive, zero, and negative values to the input.
+
+Test sequence:
+
+```text
+0
+25
+50
+75
+100
+75
+50
+25
+0
+-25
+-50
+-75
+-100
+-75
+-50
+-25
+0
+```
+
+The testbench also generates a VCD file for waveform analysis.
+
+---
+
+## 📊 Simulation Output
+
+Expected output:
+
+```text
+==========================================
+       HALF WAVE RECTIFIER TESTBENCH
+==========================================
+Time(ns)        Vin     Vout
+------------------------------------------
+10000             0       0
+20000            25      25
+30000            50      50
+40000            75      75
+50000           100     100
+60000            75      75
+70000            50      50
+80000            25      25
+90000             0       0
+100000          -25       0
+110000          -50       0
+120000          -75       0
+130000         -100       0
+140000          -75       0
+150000          -50       0
+160000          -25       0
+170000            0       0
+------------------------------------------
+Simulation completed successfully.
+==========================================
+```
+
+---
+
+## 📈 Expected Waveform
+
+### Input
+
+```text
+Vin
+
+ +100 |             /\
+  +75 |           /    \
+  +50 |         /        \
+  +25 |       /            \
+    0 |------/--------------\----------------
+  -25 |                       \
+  -50 |                         \
+  -75 |                           \
+ -100 |                             \/
+```
+
+### Output
+
+```text
+Vout
+
+ +100 |             /\
+  +75 |           /    \
+  +50 |         /        \
+  +25 |       /            \
+    0 |------/--------------\----------------
+```
+
+The negative half-cycle is removed from the output.
+
+---
+
+## 🛠️ Tools Required
+
+The following tools can be used:
+
+* Icarus Verilog
+* GTKWave
+
+The project can also be simulated using other Verilog simulators such as ModelSim, QuestaSim, or Vivado Simulator.
+
+---
+
+## ▶️ How to Run
+
+### 1. Clone the repository
+
+```bash
+git clone <your-github-repository-url>
+```
+
+### 2. Enter the project directory
+
+```bash
+cd half-wave-rectifier-verilog
+```
+
+### 3. Compile the design
+
+```bash
+iverilog -o half_wave_sim rtl/half_wave_rectifier.v tb/tb_half_wave_rectifier.v
+```
+
+### 4. Run the simulation
+
+```bash
+vvp half_wave_sim
+```
+
+The simulation output will be displayed in the terminal.
+
+### 5. Open the waveform
+
+```bash
+gtkwave half_wave_rectifier.vcd
+```
+
+Add the `vin` and `vout` signals to the waveform viewer.
+
+---
+
+## ✅ Verification
+
+| Test Case |  Vin | Expected Vout | Result |
+| --------- | ---: | ------------: | ------ |
+| 1         |    0 |             0 | PASS   |
+| 2         |   25 |            25 | PASS   |
+| 3         |   50 |            50 | PASS   |
+| 4         |   75 |            75 | PASS   |
+| 5         |  100 |           100 | PASS   |
+| 6         |  -25 |             0 | PASS   |
+| 7         |  -50 |             0 | PASS   |
+| 8         |  -75 |             0 | PASS   |
+| 9         | -100 |             0 | PASS   |
+
+All test cases produce the expected output.
+
+---
+
+## 🔬 Result
+
+The Verilog simulation successfully demonstrates the behavior of a half-wave rectifier.
+
+The positive half-cycle of the input signal appears at the output, while the negative half-cycle is blocked.
+
+For example:
+
+```text
+Vin = +50  → Vout = 50
+
+Vin = -50  → Vout = 0
+```
+
+Therefore, the design successfully performs half-wave rectification.
+
+---
+
+## ⚠️ Important Note
+
+A practical half-wave rectifier is an **analog circuit**, generally implemented using a diode.
+
+This Verilog project is a **behavioral digital model** of the rectification function. It does not model the detailed electrical behavior of a real diode.
+
+The model does not include:
+
+* Diode forward voltage
+* Reverse leakage current
+* Diode current
+* Transformer characteristics
+* Load resistance
+* Capacitor filtering
+* Ripple voltage
+* Power losses
+
+The purpose of this project is to demonstrate the basic rectification concept using Verilog HDL and digital simulation.
+
+---
+
+## 🚀 Future Improvements
+
+The project can be extended by:
+
+1. Generating a sampled sinusoidal input automatically.
+2. Modeling a real diode's forward-voltage drop.
+3. Adding a capacitor filter.
+4. Calculating ripple voltage.
+5. Adding automatic PASS/FAIL assertions.
+6. Adding amplitude and frequency parameters.
+7. Comparing half-wave and full-wave rectifiers.
+8. Adding waveform screenshots to the GitHub repository.
+
+---
+
+## 🎓 Applications
+
+Half-wave rectifiers are used in:
+
+* Simple AC-to-DC converters
+* Signal detection
+* Envelope detection
+* Low-power rectifier circuits
+* Signal processing
+* Educational electronics experiments
+
+---
+
+## 👨‍💻 Author
+
+**Your Name**
+
+### Project Title
+
+**Half Wave Rectifier Using Verilog HDL**
+
+### Technologies
+
+```text
+Verilog HDL
+Icarus Verilog
+GTKWave
+```
+
+---
+
+## 📄 License
+
+This project is intended for educational and academic purposes.
+

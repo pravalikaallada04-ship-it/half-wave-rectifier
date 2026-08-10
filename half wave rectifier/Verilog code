@@ -1,0 +1,21 @@
+`timescale 1ns/1ps
+
+module half_wave_rectifier #(
+    parameter WIDTH = 8
+)(
+    input  signed [WIDTH-1:0] vin,
+    output reg [WIDTH-1:0] vout
+);
+
+    // Half-wave rectifier behavior:
+    // Positive input -> passes to output
+    // Negative input -> output is zero
+
+    always @(*) begin
+        if (vin > 0)
+            vout = vin;
+        else
+            vout = 0;
+    end
+
+endmodule
